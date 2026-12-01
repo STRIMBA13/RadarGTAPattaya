@@ -590,6 +590,127 @@
       overflow: hidden;
     }
 
+
+    /* ================= ПЛАШКА НАПОМИНАНИЯ ДОНАТОВ (ФИОЛЕТОВО-ЗОЛОТАЯ) ================= */
+    .strimba-promo-card {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 345px;
+      max-width: calc(100vw - 32px);
+      background: linear-gradient(155deg, rgba(18, 10, 32, 0.96) 0%, rgba(34, 15, 58, 0.96) 60%, rgba(16, 9, 28, 0.98) 100%);
+      border: 2px solid #a855f7;
+      border-radius: 14px;
+      padding: 12px 14px;
+      z-index: 55;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.92),
+        0 0 24px rgba(168, 85, 247, 0.5),
+        inset 0 0 18px rgba(250, 204, 21, 0.14);
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      transform: translateX(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .strimba-promo-card.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .strimba-promo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid rgba(250, 204, 21, 0.35);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .strimba-promo-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #e879f9, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.9));
+    }
+
+    .strimba-promo-badge {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(168, 85, 247, 0.28);
+      border: 1px solid #c084fc;
+      color: #facc15;
+      letter-spacing: 0.6px;
+    }
+
+    .strimba-promo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .strimba-promo-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 11.5px;
+      line-height: 1.25;
+      padding: 2.5px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .strimba-promo-row.highlight-roulette {
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.34), rgba(250, 204, 21, 0.14));
+      border: 1px solid rgba(232, 121, 249, 0.55);
+    }
+
+    .strimba-promo-row.highlight-boss {
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.25), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(250, 204, 21, 0.65);
+    }
+
+    .strimba-promo-sum {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #facc15;
+      min-width: 54px;
+      flex-shrink: 0;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    .strimba-promo-desc {
+      color: #f3e8ff;
+      font-weight: 600;
+    }
+
+    .strimba-promo-progress-wrap {
+      margin-top: 8px;
+      width: 100%;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .strimba-promo-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #a855f7, #facc15);
+      transform-origin: left;
+    }
+
     /* КРАСНО-СИНИЕ МИГАЛКИ ПО КРАЯМ ЭКРАНА ВО ВРЕМЯ ПОГОНИ */
     @keyframes sirenEdgeFlash {
       0%, 100% {
@@ -1692,6 +1813,15 @@
       </div>
     </div>
 
+    <!-- УПРАВЛЕНИЕ ФИОЛЕТОВОЙ НАПОМИНАЛКОЙ ДОНАТОВ -->
+    <div class="admin-card" style="border-color:#a855f7;">
+      <h3>💜 Напоминалка отдельных оповещений (Прайс)</h3>
+      <div class="admin-grid">
+        <button class="t-btn purple" id="promo-show-btn">👁 Показать сейчас (22 сек)</button>
+        <button class="t-btn gray" id="promo-hide-btn">🙈 Скрыть плашку</button>
+      </div>
+    </div>
+
     <!-- УПРАВЛЕНИЕ ЗВЁЗДАМИ РОЗЫСКА, МИГАЛКАМИ, КЭШЕМ И РЕПУТАЦИЕЙ -->
     <div class="admin-card">
       <h3>🚨 Звёзды розыска, мигалки, Кэш и Репа</h3>
@@ -1850,6 +1980,32 @@
 
   <!-- ================= ПОЛНОЭКРАННЫЙ ИГРОВОЙ HUD ДЛЯ PRISM ================= -->
   <div class="hud-wrapper" id="hud-root">
+    <!-- ВСПЛЫВАЮЩАЯ ФИОЛЕТОВО-ЗОЛОТАЯ ПЛАШКА ОТДЕЛЬНЫХ ОПОВЕЩЕНИЙ -->
+    <div class="strimba-promo-card" id="strimba-promo-card">
+      <div class="strimba-promo-header">
+        <span class="strimba-promo-title">⚡ ОТДЕЛЬНЫЕ ОПОВЕЩЕНИЯ</span>
+        <span class="strimba-promo-badge">STRIMBA • ДОНАТ</span>
+      </div>
+      <div class="strimba-promo-list">
+        <div class="strimba-promo-row highlight-roulette"><span class="strimba-promo-sum">555 ₽</span><span class="strimba-promo-desc">🎰 Рулетка СТРАДАНИЙ!</span></div>
+        <div class="strimba-promo-row"><span class="strimba-promo-sum">111 ₽</span><span class="strimba-promo-desc">Чисто монета на ход ноги.</span></div>
+        <div class="strimba-promo-row"><span class="strimba-promo-sum">222 ₽</span><span class="strimba-promo-desc">Память ЩАПАЛАХа стримеру.</span></div>
+        <div class="strimba-promo-row"><span class="strimba-promo-sum">333 ₽</span><span class="strimba-promo-desc">ГЕНЕРАЛ ЗА ДЕНЬГИ ДАев!</span></div>
+        <div class="strimba-promo-row"><span class="strimba-promo-sum">444 ₽</span><span class="strimba-promo-desc">Танцевальный оригинал!</span></div>
+        <div class="strimba-promo-row highlight-roulette"><span class="strimba-promo-sum">555 ₽</span><span class="strimba-promo-desc">Любовь к стримеру (Рулетка СТРАДАНИЙ).</span></div>
+        <div class="strimba-promo-row"><span class="strimba-promo-sum">666 ₽</span><span class="strimba-promo-desc">Лайтовый скример.</span></div>
+        <div class="strimba-promo-row"><span class="strimba-promo-sum">777 ₽</span><span class="strimba-promo-desc">Тверк мастер.</span></div>
+        <div class="strimba-promo-row"><span class="strimba-promo-sum">888 ₽</span><span class="strimba-promo-desc">Донат Бати!</span></div>
+        <div class="strimba-promo-row"><span class="strimba-promo-sum">999 ₽</span><span class="strimba-promo-desc">ГИМН канала!</span></div>
+        <div class="strimba-promo-row highlight-roulette"><span class="strimba-promo-sum">1 111 ₽</span><span class="strimba-promo-desc">Ультра громкий СКРИМЕР (2-ой ШАНС РУЛЕТКИ).</span></div>
+        <div class="strimba-promo-row"><span class="strimba-promo-sum">5 000 ₽</span><span class="strimba-promo-desc">Голос СВОБОДЫ!</span></div>
+        <div class="strimba-promo-row highlight-boss"><span class="strimba-promo-sum">150 000 ₽</span><span class="strimba-promo-desc">🪒 Побрить стримера (одной суммой).</span></div>
+      </div>
+      <div class="strimba-promo-progress-wrap">
+        <div class="strimba-promo-progress-bar" id="strimba-promo-progress-bar"></div>
+      </div>
+    </div>
+
     <!-- КРАСНО-СИНИЕ МИГАЛКИ ПО КРАЯМ ЭКРАНА -->
     <div class="police-edge-overlay" id="police-edge-overlay"></div>
 
@@ -2874,6 +3030,16 @@
         };
       });
 
+      document.getElementById('promo-show-btn').onclick = () => {
+        publishMqtt(MQTT_CMD_TOPIC, { action: 'promo_show', durationSec: 22 });
+        logMsg('💜 Фиолетовая напоминалка оповещений выведена на экран (22 сек)!');
+      };
+
+      document.getElementById('promo-hide-btn').onclick = () => {
+        publishMqtt(MQTT_CMD_TOPIC, { action: 'promo_hide' });
+        logMsg('🙈 Напоминалка скрыта.');
+      };
+
       document.querySelectorAll('[data-set-stars]').forEach(btn => {
         btn.onclick = () => {
           const stars = parseInt(btn.getAttribute('data-set-stars'), 10);
@@ -3739,6 +3905,42 @@
 
         showBanner(`🚨 РОЗЫСК: ${lvl} ★`, `Скрывайтесь от погони ${durationSec / 60} мин!`, 'vip');
       }
+
+      // =======================================================================
+      // ПЕРИОДИЧЕСКАЯ ФИОЛЕТОВО-ЗОЛОТАЯ НАПОМИНАЛКА ОПОВЕЩЕНИЙ (КАЖДЫЕ 12 МИН)
+      // =======================================================================
+      let strimbaPromoHideTimer = null;
+      const PROMO_SHOW_DURATION_MS = 22000;      // 22 секунды на экране
+      const PROMO_INTERVAL_MS      = 12 * 60000; // раз в 12 минут
+
+      function showStrimbaPromoCard(durationMs = PROMO_SHOW_DURATION_MS) {
+        const card = document.getElementById('strimba-promo-card');
+        const bar  = document.getElementById('strimba-promo-progress-bar');
+        if (!card || !bar) return;
+
+        clearTimeout(strimbaPromoHideTimer);
+        bar.style.transition = 'none';
+        bar.style.transform = 'scaleX(1)';
+        void bar.offsetWidth;
+
+        card.classList.add('visible');
+        bar.style.transition = `transform ${durationMs}ms linear`;
+        bar.style.transform = 'scaleX(0)';
+
+        strimbaPromoHideTimer = setTimeout(() => {
+          card.classList.remove('visible');
+        }, durationMs);
+      }
+
+      function hideStrimbaPromoCard() {
+        clearTimeout(strimbaPromoHideTimer);
+        const card = document.getElementById('strimba-promo-card');
+        if (card) card.classList.remove('visible');
+      }
+
+      // Первый показ через 45 секунд после старта оверлея, далее каждые 12 минут
+      setTimeout(() => showStrimbaPromoCard(PROMO_SHOW_DURATION_MS), 45000);
+      setInterval(() => showStrimbaPromoCard(PROMO_SHOW_DURATION_MS), PROMO_INTERVAL_MS);
 
       // =======================================================================
       // ДИАЛОГОВАЯ РАМКА (ПОРТРЕТ + СУБТИТРЫ + LETTERBOX)
@@ -5064,6 +5266,10 @@
             if (idx !== -1) removeQuestByIndex(idx, false);
           } else if (data.action === 'clear_all') {
             while (questQueue.length > 0) removeQuestByIndex(0, false);
+          } else if (data.action === 'promo_show') {
+            showStrimbaPromoCard((data.durationSec || 22) * 1000);
+          } else if (data.action === 'promo_hide') {
+            hideStrimbaPromoCard();
           } else if (data.action === 'set_stars') {
             activateWantedStars(data.stars, true);
           } else if (data.action === 'stars_escaped') {
