@@ -877,10 +877,10 @@
 
     .strimba-roulette-card {
       position: fixed;
-      top: 16px;
+      top: 14px;
       left: 50%;
-      width: 390px;
-      max-width: calc(100vw - 28px);
+      width: 480px;
+      max-width: calc(100vw - 24px);
       background: linear-gradient(165deg, rgba(22, 8, 38, 0.97) 0%, rgba(44, 12, 74, 0.97) 55%, rgba(14, 6, 26, 0.99) 100%);
       border: 2.5px solid #f472b6;
       border-radius: 16px;
@@ -900,17 +900,58 @@
       animation: rouletteCardPulse 2.6s infinite ease-in-out;
     }
 
+    .strimba-roulette-overlay {
+      position: relative;
+      background: rgba(14, 6, 26, 0.78);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.28);
+      padding: 7px 10px 6px;
+      pointer-events: none;
+    }
+
+    .strimba-roulette-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .strimba-roulette-pill {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.85);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .strimba-roulette-bonus-pill {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      animation: rouletteBadgeBlink 1.3s infinite ease-in-out;
+    }
+
     .strimba-roulette-hero {
       position: relative;
       width: 100%;
-      height: 152px;
+      height: 186px;
       overflow: hidden;
-      background: radial-gradient(circle at center, rgba(147, 51, 234, 0.28) 0%, rgba(14, 6, 26, 0.65) 100%);
+      background: radial-gradient(circle at center, rgba(147, 51, 234, 0.28) 0%, rgba(14, 6, 26, 0.72) 100%);
       border-bottom: 2px solid #facc15;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 6px;
+      padding: 6px 8px;
     }
 
     .strimba-roulette-hero img {
@@ -919,48 +960,6 @@
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.9));
-    }
-
-    .strimba-roulette-overlay {
-      position: absolute;
-      inset: 0;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 4px 10px;
-      pointer-events: none;
-    }
-
-    .strimba-roulette-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .strimba-roulette-pill {
-      font-family: 'Oswald', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #9333ea, #ec4899);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.85);
-      text-transform: uppercase;
-    }
-
-    .strimba-roulette-bonus-pill {
-      font-family: 'Oswald', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      animation: rouletteBadgeBlink 1.3s infinite ease-in-out;
     }
 
     .strimba-roulette-title {
@@ -2426,14 +2425,14 @@
 
     <!-- ВЕРХНИЙ РЕКЛАМНЫЙ БАННЕР: РУЛЕТКА СТРАДАНИЙ (СВЕРХУ ПО ЦЕНТРУ) -->
     <div class="strimba-roulette-card" id="strimba-roulette-card">
+      <div class="strimba-roulette-overlay">
+        <div class="strimba-roulette-top-row">
+          <span class="strimba-roulette-pill">🎰 РУЛЕТКА СТРАДАНИЙ</span>
+          <span class="strimba-roulette-bonus-pill">🔥 БОЛЬШЕ СУММА = БОНУС ПРОКРУТЫ</span>
+        </div>
+      </div>
       <div class="strimba-roulette-hero">
         <img id="strimba-roulette-gif" src="roulette_promo.gif" alt="Рулетка страданий" onerror="this.onerror=null; this.src='promo_action.gif';" />
-        <div class="strimba-roulette-overlay">
-          <div class="strimba-roulette-top-row">
-            <span class="strimba-roulette-pill">🎰 РУЛЕТКА СТРАДАНИЙ</span>
-            <span class="strimba-roulette-bonus-pill">🔥 БОЛЬШЕ СУММА = БОНУС ПРОКРУТЫ</span>
-          </div>
-        </div>
       </div>
 
       <div class="strimba-roulette-body">
